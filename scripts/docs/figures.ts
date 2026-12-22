@@ -29,8 +29,9 @@ import { getAvailablePatterns } from '../../src/data/practice';
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const OUT = ROOT + 'docs/images/src/';
 const DOCS = { en: ROOT + 'docs/bots.md', zh: ROOT + 'docs/bots_zh-tw.md' };
-const READMES = [ROOT + 'README.md', ROOT + 'README_zh-tw.md'];
-/** The `npm run sim` example shown in the docs and the READMEs, and the run on the cover */
+/** The other pages that show the `npm run sim` example */
+const DEVELOPMENT_DOCS = [ROOT + 'docs/development.md', ROOT + 'docs/development_zh-tw.md'];
+/** The `npm run sim` example shown in the docs, and the run on the cover */
 const SIM_EXAMPLE = { scenario: 'pump_dump' as MarketScenario, seed: 2 };
 
 /** Every figure is laid out for this page width (CSS px); render.mjs reads it from figures.json */
@@ -329,7 +330,7 @@ function niceStep(raw: number): number {
     return [1, 2, 2.5, 5, 10].map(m => m * power).find(v => v >= raw)!;
 }
 
-/** The README's `npm run sim` run as the app would chart it: as many candles as the chart shows by default */
+/** The docs' `npm run sim` run as the app would chart it: as many candles as the chart shows by default */
 function coverChart(w: number, h: number): string {
     const run = runScenario({ ...SIM_EXAMPLE, seconds: SECONDS });
     const candleMs = (SECONDS * 1000) / CONFIG.DEFAULT_VIEW_COUNT;
@@ -443,7 +444,7 @@ function coverFigure(): string {
 .stat b { display: block; font-size: 24px; font-weight: 700; line-height: 1.1; }
 .stat span { display: block; margin-top: 3px; font-size: 11.5px; line-height: 1.3; color: var(--muted); }
 </style>`;
-    return page('Cover', css + body, `Repository cover: the README's \`npm run sim\` run (${SIM_EXAMPLE.scenario}, seed ${SIM_EXAMPLE.seed}) charted like the app, plus counts from the app's data.`);
+    return page('Cover', css + body, `Repository cover: the docs' \`npm run sim\` run (${SIM_EXAMPLE.scenario}, seed ${SIM_EXAMPLE.seed}) charted like the app, plus counts from the app's data.`);
 }
 
 // ---------------------------------------------------------------- tables for the docs
@@ -543,5 +544,5 @@ for (const lang of ['en', 'zh'] as Lang[]) {
         'sim-example': simExample,
     }));
 }
-for (const file of READMES) writeFileSync(file, fillMarkers(readFileSync(file, 'utf8'), { 'sim-example': simExample }));
+for (const file of DEVELOPMENT_DOCS) writeFileSync(file, fillMarkers(readFileSync(file, 'utf8'), { 'sim-example': simExample }));
 console.log(`wrote ${Object.keys(figures).join(', ')} and the tables in docs/bots.md, docs/bots_zh-tw.md`);
